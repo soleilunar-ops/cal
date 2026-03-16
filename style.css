@@ -1,0 +1,220 @@
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== CSS Variables ===== */
+:root {
+  --bg-ivory: #fffff0;
+  --calc-bg: rgba(255, 255, 255, 0.65);
+  --calc-shadow: 0 8px 32px rgba(180, 160, 200, 0.25);
+  --calc-border: 1px solid rgba(255, 255, 255, 0.5);
+
+  --color-number: #d6eaf8;
+  --color-number-hover: #c3ddf1;
+  --color-number-text: #3e4a5a;
+
+  --color-operator: #e8daef;
+  --color-operator-hover: #d5c4e0;
+  --color-operator-text: #5b3a7a;
+
+  --color-function: #fadbd8;
+  --color-function-hover: #f0c3bf;
+  --color-function-text: #7a3a3a;
+
+  --color-equals: #a9dfbf;
+  --color-equals-hover: #8fd4a8;
+  --color-equals-text: #1e6e3e;
+
+  --display-bg: rgba(255, 255, 255, 0.45);
+  --display-text: #2c3e50;
+  --display-previous-text: #95a5a6;
+
+  --font-family: 'Nunito', sans-serif;
+  --radius-lg: 20px;
+  --radius-btn: 15px;
+}
+
+/* ===== Layout ===== */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-ivory);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Calculator Body ===== */
+.calculator {
+  width: 340px;
+  background: var(--calc-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  border: var(--calc-border);
+  box-shadow: var(--calc-shadow);
+  padding: 20px;
+  user-select: none;
+}
+
+/* ===== Display ===== */
+.display-section {
+  background: var(--display-bg);
+  border-radius: var(--radius-btn);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.display-previous {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--display-previous-text);
+  min-height: 1.3em;
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+}
+
+.display-current {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--display-text);
+  word-break: break-all;
+  text-align: right;
+  width: 100%;
+  line-height: 1.2;
+}
+
+/* ===== Buttons Grid ===== */
+.buttons-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ===== Button Base ===== */
+.btn {
+  font-family: var(--font-family);
+  font-size: 1.25rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #7fb3d8;
+  outline-offset: 2px;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* ===== Button Variants ===== */
+.btn-number {
+  background-color: var(--color-number);
+  color: var(--color-number-text);
+}
+
+.btn-number:hover {
+  background-color: var(--color-number-hover);
+}
+
+.btn-operator {
+  background-color: var(--color-operator);
+  color: var(--color-operator-text);
+}
+
+.btn-operator:hover {
+  background-color: var(--color-operator-hover);
+}
+
+.btn-function {
+  background-color: var(--color-function);
+  color: var(--color-function-text);
+}
+
+.btn-function:hover {
+  background-color: var(--color-function-hover);
+}
+
+.btn-equals {
+  background-color: var(--color-equals);
+  color: var(--color-equals-text);
+}
+
+.btn-equals:hover {
+  background-color: var(--color-equals-hover);
+}
+
+/* ===== Zero Button (spans 2 columns) ===== */
+.btn-zero {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  padding: 16px;
+  border-radius: var(--radius-btn);
+}
+
+/* ===== Active operator highlight ===== */
+.btn-operator.active {
+  background-color: var(--color-operator-text);
+  color: #fff;
+}
+
+/* ===== Keyboard press feedback ===== */
+.btn.active-press {
+  transform: scale(0.95);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+  .calculator {
+    width: 92vw;
+    padding: 14px;
+  }
+
+  .buttons-section {
+    gap: 8px;
+  }
+
+  .display-current {
+    font-size: 2rem;
+  }
+
+  .btn {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 401px) and (max-width: 768px) {
+  .calculator {
+    width: 360px;
+  }
+}

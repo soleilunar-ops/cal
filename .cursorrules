@@ -1,0 +1,41 @@
+# Project: Pastel UI Calculator
+# Description: A visually appealing, pastel-themed calculator using HTML, CSS, and Vanilla JavaScript.
+
+## 1. Project Structure
+- `index.html`: Contains the semantic structure of the calculator UI.
+- `style.css`: Handles all styling, layouts (Flexbox/Grid), and animations.
+- `script.js`: Manages the calculator logic and DOM manipulations.
+
+## 2. Tech Stack & Libraries
+- **HTML5**: Semantic tags.
+- **CSS3**: Vanilla CSS (No frameworks like Tailwind or Bootstrap). Use Flexbox or CSS Grid for the calculator layout.
+- **JavaScript (ES6+)**: Vanilla JS. No React/Vue/jQuery.
+- **Fonts**: Use a clean, rounded Google Font (e.g., 'Nunito' or 'Quicksand') to match the pastel vibe.
+
+## 3. Design & UI/UX Rules
+- **Background**: Soft ivory (`#FFFFF0` or similar warm, soft off-white).
+- **Calculator Body**: Subtle shadow (glassmorphism or soft neomorphism) with rounded corners (`border-radius: 20px`).
+- **Buttons**:
+  - Fully rounded or highly rounded corners (`border-radius: 50%` or `15px`).
+  - **Number Buttons**: Soft pastel colors (e.g., pale blue, mint, or soft pink).
+  - **Operator Buttons (+, -, *, /, =)**: Distinct, slightly contrasting pastel colors (e.g., pastel peach or soft lavender) to separate them from numbers.
+- **Animations**:
+  - Add a subtle hover effect: When hovering over buttons, they should slightly enlarge (`transform: scale(1.05)`) with a smooth transition (`transition: all 0.2s ease-in-out`).
+  - Active/Click state: Slight scale down (`transform: scale(0.95)`) to give tactile feedback.
+
+## 4. Code Conventions
+- **HTML**: Use meaningful class names.
+- **CSS**: Organize by resets, variables (using `:root` for colors), layout, and components.
+- **JavaScript**:
+  - Use `const` and `let` (strictly avoid `var`).
+  - Use arrow functions where appropriate.
+  - Keep logic modular (separate calculation logic from UI updates).
+  - Handle edge cases gracefully (e.g., division by zero, preventing multiple decimals).
+
+## 5. Additional Instructions for Better AI Assistance (English)
+- **State Management**: Ensure the calculator logic properly handles the sequence of number -> operator -> number -> equals. Maintain clean state variables for `currentOperand`, `previousOperand`, and `operation`.
+- **Display Formatting**: The calculator screen should cleanly format large numbers (e.g., using commas for thousands) and limit the maximum length of the output to prevent overflowing the screen.
+- **Responsive Design**: Make sure the calculator is responsive and looks good on mobile devices, maintaining its aspect ratio and button usability.
+- **Keyboard Support**: Implement keyboard event listeners so users can type numbers and operators directly using their numpad or keyboard.
+- **Accessibility**: Add proper `aria-labels` to buttons and ensure sufficient contrast ratio even within the pastel color palette.
+- **Error Handling**: If the user attempts to divide by zero, display "Error" or a friendly message on the calculator screen instead of "Infinity" or crashing.
