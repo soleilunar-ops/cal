@@ -15,6 +15,95 @@
   const displayCurrent = document.querySelector('.display-current');
   const displayPrevious = document.querySelector('.display-previous');
   const buttonsSection = document.querySelector('.buttons-section');
+  const themeToggle = document.getElementById('themeToggle');
+  const confettiCanvas = document.querySelector('.confetti-canvas');
+  const confettiCtx = confettiCanvas.getContext('2d');
+
+  /* ===== Dark Mode ===== */
+  const initTheme = () => {
+    const saved = localStorage.getItem('calculator-theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  };
+
+  const toggleTheme = () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('calculator-theme', 'light');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('calculator-theme', 'dark');
+    }
+  };
+
+  themeToggle.addEventListener('click', toggleTheme);
+  initTheme();
+
+  /* ===== Confetti ===== */
+  const CONFETTI_COLORS = ['#ff6b8a', '#ffd93d', '#6bcb77', '#4d96ff', '#ff922b', '#cc5de8', '#20c997'];
+  const CONFETTI_COUNT = 80;
+  let confettiParticles = [];
+  let confettiAnimId = null;
+
+  const resizeCanvas = () => {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  };
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  const createParticle = () => ({
+    x: Math.random() * confettiCanvas.width,
+    y: -10 - Math.random() * 40,
+    w: 6 + Math.random() * 6,
+    h: 4 + Math.random() * 4,
+    color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+    rotation: Math.random() * 360,
+    rotationSpeed: (Math.random() - 0.5) * 12,
+    vx: (Math.random() - 0.5) * 4,
+    vy: 2 + Math.random() * 3,
+    opacity: 1,
+  });
+
+  const launchConfetti = () => {
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    confettiParticles = Array.from({ length: CONFETTI_COUNT }, createParticle);
+    animateConfetti();
+  };
+
+  const animateConfetti = () => {
+    confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+    confettiParticles = confettiParticles.filter((p) => p.opacity > 0.01);
+
+    if (confettiParticles.length === 0) {
+      confettiAnimId = null;
+      return;
+    }
+
+    for (const p of confettiParticles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.04;
+      p.rotation += p.rotationSpeed;
+
+      if (p.y > confettiCanvas.height * 0.7) {
+        p.opacity -= 0.02;
+      }
+
+      confettiCtx.save();
+      confettiCtx.translate(p.x, p.y);
+      confettiCtx.rotate((p.rotation * Math.PI) / 180);
+      confettiCtx.globalAlpha = p.opacity;
+      confettiCtx.fillStyle = p.color;
+      confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      confettiCtx.restore();
+    }
+
+    confettiAnimId = requestAnimationFrame(animateConfetti);
+  };
 
   /* ===== Formatting ===== */
   const formatNumber = (value) => {
@@ -166,6 +255,10 @@
     state.previousOperand = '';
     state.operation = null;
     state.shouldResetScreen = true;
+
+    if (typeof result === 'number' && result > 100) {
+      launchConfetti();
+    }
   };
 
   const clearAll = () => {

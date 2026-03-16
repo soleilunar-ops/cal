@@ -10,7 +10,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas class="confetti-canvas" aria-hidden="true"></canvas>
+
   <main class="calculator" role="application" aria-label="계산기">
+    <header class="calculator-header">
+      <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환">
+        <span class="theme-icon theme-icon--light">&#9788;</span>
+        <span class="theme-icon theme-icon--dark">&#9790;</span>
+      </button>
+    </header>
+
     <section class="display-section">
       <output class="display-previous" aria-label="이전 수식"></output>
       <output class="display-current" aria-label="현재 값">0</output>
